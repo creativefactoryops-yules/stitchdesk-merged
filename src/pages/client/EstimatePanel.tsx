@@ -60,6 +60,12 @@ export default function EstimatePanel() {
         Uses {p.data.shop.name}'s own rates. Approximate, confirmed after the shop inspects your piece.
       </p>
       <JobSheetView sheet={p.sheet} />
+      {p.sheet.notes.some((n) => n.startsWith('Dream build:')) && (
+        <p className="notice">
+          Your dream build came with you. If you have not measured yet, the starting measurements are typical for this
+          piece — change them and the estimate updates.
+        </p>
+      )}
       <p className="hint">Stitch fills the job sheet from your chat. You can change anything below.</p>
       {p.history.length > 0 && (
         <p>

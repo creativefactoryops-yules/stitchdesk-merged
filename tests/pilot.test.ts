@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 const home = readFileSync(new URL('../src/pages/Home.tsx', import.meta.url), 'utf8');
 const billing = readFileSync(new URL('../src/pages/shop/Billing.tsx', import.meta.url), 'utf8');
+const dream = readFileSync(new URL('../src/pages/client/DreamPanel.tsx', import.meta.url), 'utf8');
 
 describe('founding pilot offer', () => {
   it('states the real pilot terms and limits', () => {
@@ -21,5 +22,12 @@ describe('founding pilot offer', () => {
     expect(billing).toContain('nothing renews automatically');
     expect(billing).not.toContain('disabled');
     expect(billing).not.toContain('placeholder');
+  });
+
+  it('carries a dream build into a working estimate', () => {
+    expect(dream).toContain('Estimate this build');
+    expect(dream).toContain('carryDreamToSheet(true)');
+    expect(dream).toContain('typicalSize(dreamPiece.id)');
+    expect(dream).toContain("navigate(`/s/${p.slug}/estimate`)");
   });
 });

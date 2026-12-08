@@ -33,6 +33,24 @@ export const PIECES: PieceDef[] = [
 export const pieceById = (id: string | null | undefined): PieceDef =>
   PIECES.find((p) => p.id === id) ?? PIECES[0];
 
+/** Typical starting dimensions in inches, used only when a dream build has no measurements yet. */
+export const TYPICAL_SIZE: Record<string, { width: number; depth: number; height: number }> = {
+  sofa: { width: 84, depth: 38, height: 34 },
+  loveseat: { width: 62, depth: 38, height: 34 },
+  sectional: { width: 110, depth: 38, height: 34 },
+  armchair: { width: 36, depth: 36, height: 36 },
+  wingback: { width: 34, depth: 36, height: 44 },
+  ottoman: { width: 32, depth: 24, height: 18 },
+  dining_chair: { width: 20, depth: 18, height: 36 },
+  headboard: { width: 62, depth: 4, height: 54 },
+  bench: { width: 54, depth: 18, height: 20 },
+  car_seat: { width: 24, depth: 24, height: 32 },
+  boat_cushion: { width: 48, depth: 20, height: 6 },
+};
+
+export const typicalSize = (pieceId: string | null | undefined) =>
+  TYPICAL_SIZE[pieceById(pieceId).id] ?? TYPICAL_SIZE.sofa;
+
 /** Match free text ("my grandma's old couch") to a piece id. Longest phrase wins. */
 export function matchPiece(text: string): string | null {
   const t = ' ' + text.toLowerCase().replace(/[^a-z\s-]/g, ' ').replace(/\s+/g, ' ') + ' ';

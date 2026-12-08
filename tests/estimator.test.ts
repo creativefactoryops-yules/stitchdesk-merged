@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { estimate, estimateYards, matchPiece, quoteTotals } from '../shared/estimator.js';
+import { estimate, estimateYards, matchPiece, quoteTotals, typicalSize } from '../shared/estimator.js';
 import type { ShopRates } from '../shared/types.js';
 
 const rates: ShopRates = {
@@ -59,6 +59,14 @@ describe('quote totals', () => {
     expect(q.subtotal).toBe(800);
     expect(q.hst).toBe(104);
     expect(q.total).toBe(904);
+  });
+});
+
+describe('typical dream-build size', () => {
+  it('gives every dream piece starting measurements for an estimate', () => {
+    expect(typicalSize('sofa')).toEqual({ width: 84, depth: 38, height: 34 });
+    expect(typicalSize('armchair').width).toBeGreaterThan(0);
+    expect(typicalSize('unknown')).toEqual(typicalSize('sofa'));
   });
 });
 

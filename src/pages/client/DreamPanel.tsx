@@ -1,7 +1,7 @@
 /* © 2026 Yules · CreativeFactory.studio · buildyou. Stitch, CR-7 and this software are original work. All rights reserved. */
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
-import { PIECES, pieceById } from '../../../shared/estimator';
+import { Link, useNavigate } from 'react-router-dom';
+import { PIECES, pieceById, typicalSize } from '../../../shared/estimator';
 import type { DreamAnswers } from '../../../shared/render';
 import { Field } from '../../components/Layout';
 import { RenderImage } from '../../components/RenderImage';
@@ -19,6 +19,7 @@ const OPTIONS = {
 
 export default function DreamPanel() {
   const p = usePortal();
+  const navigate = useNavigate();
   const announce = useAnnounce();
   const [a, setA] = useState<DreamAnswers>({
     piece: pieceById(p.sheet.piece ?? 'sofa').label,
@@ -32,6 +33,30 @@ export default function DreamPanel() {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<RenderResult | null>(null);
   const set = (k: keyof DreamAnswers) => (e: { target: { value: string } }) => setA({ ...a, [k]: e.target.value });
+  const dreamPiece = PIECES.find((x) => x.label === a.piece) ?? pieceById(p.sheet.piece ?? 'sofa');
+  const dreamSummary = `Dream build: ${a.colour} ${a.fabric} ${a.style} ${a.piece}, ${a.tufting} tufting, ${a.legs} legs, ${a.mood} mood`;
+
+  function carryDreamToSheet(withTypicalSize: boolean) {
+    const size = typicalSize(dreamPiece.id);
+    p.set((s) => ({
+      sheet: {
+        ...s.sheet,
+        piece: dreamPiece.id,
+        fabric: `${a.colour} ${a.fabric}`,
+        width: s.sheet.width ?? (withTypicalSize ? size.width : s.sheet.width),
+        depth: s.sheet.depth ?? (withTypicalSize ? size.depth : s.sheet.depth),
+        height: s.sheet.height ?? (withTypicalSize ? size.height : s.sheet.height),
+        units: s.sheet.units ?? 'in',
+        notes: s.sheet.notes.includes(dreamSummary) ? s.sheet.notes : [...s.sheet.notes, dreamSummary],
+      },
+    }));
+  }
+
+  function estimateThisBuild() {
+    carryDreamToSheet(true);
+    announce('Estimate opened with your dream build and typical starting measurements. You can change the measurements there.');
+    navigate(`/s/${p.slug}/estimate`);
+  }
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -40,8 +65,13 @@ export default function DreamPanel() {
     setBusy(false);
     setResult(r);
     p.set((s) => ({
-      renders: [...s.renders, { url: r.imageUrl, label: r.label, method: r.method, usedPhoto: false, caption: `Dream build: ${a.colour} ${a.fabric} ${a.style} ${a.piece}` }],
-      sheet: { ...s.sheet, fabric: s.sheet.fabric ?? `${a.colour} ${a.fabric}` },
+      renders: [...s.renders, { url: r.imageUrl, label: r.label, method: r.method, usedPhoto: false, caption: dreamSummary }],
+      sheet: {
+        ...s.sheet,
+        piece: dreamPiece.id,
+        fabric: `${a.colour} ${a.fabric}`,
+        notes: s.sheet.notes.includes(dreamSummary) ? s.sheet.notes : [...s.sheet.notes, dreamSummary],
+      },
     }));
     announce('Dream build requested. It may take a few seconds to appear.');
   }
@@ -86,11 +116,15 @@ export default function DreamPanel() {
         <section className="card" aria-labelledby="dream-h">
           <h2 id="dream-h">Your dream build</h2>
           <RenderImage url={result.imageUrl} alt={`${a.colour} ${a.fabric} ${a.style} ${a.piece}, ${a.tufting} tufting, ${a.legs} legs`} />
+          <p className="muted">
+            Estimate this build carries your dream piece and fabric over, with typical starting measurements you can
+            change.
+          </p>
           <p className="row" style={{ marginTop: 10 }}>
-            <Link className="btn" to={`/s/${p.slug}/estimate`}>
-              Estimate it
-            </Link>
-            <Link className="btn primary" to={`/s/${p.slug}/book`}>
+            <button type="button" className="btn" onClick={estimateThisBuild}>
+              Estimate this build
+            </button>
+            <Link className="btn primary" to={`/s/${p.slug}/book`} onClick={() => carryDreamToSheet(false)}>
               Book this
             </Link>
           </p>

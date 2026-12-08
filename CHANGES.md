@@ -1,3 +1,10 @@
+# StitchDesk v2.2.1 — Dream Build estimate fix (2026-12-08)
+
+- “Estimate this build” now carries the dream piece, colour, fabric, style, tufting, legs, and mood into the job sheet.
+- If no measurements exist yet, it starts with typical measurements for that piece and says they can be changed, so the estimate appears instead of landing on a blank form.
+- “Book this” carries the same dream details into booking.
+- Version bumped to 2.2.1.
+
 # StitchDesk v2.2 — founding pilot finish (2026-12-08)
 
 - Home page now presents the actual offer: five founding pilot spots for GTA upholstery shops, setup done with Yules,
