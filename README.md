@@ -1,7 +1,12 @@
 <!-- © 2026 Yules · CreativeFactory.studio · buildyou. Stitch, CR-7 and this software are original work. All rights reserved. -->
-# Stitch Voice Chat v2.1
+# StitchDesk / Stitch Voice Chat v2.2
 
 Proprietary software, © 2026 Yules / CreativeFactory.studio. See `LICENSE`: no copying or redistribution without written permission.
+
+**v2.2 pilot finish:** the home page now offers five founding pilot spots for GTA upholstery shops, with a prefilled
+pilot-request email, the client demo, the demo shop desk, and plain limits. Billing is manual and real for the pilot:
+14 days free, then $29 CAD a month by Interac e-Transfer, activated by Yules after she confirms payment. No card checkout
+or automatic renewal is claimed.
 
 **v2.1:** the client chat page (`/s/your-shop`) is back to the old Stitch look: copper CR-7, Voice On/Off, LISTEN, quick-pick chips,
 lime SEND, trial bar and watermark, with the v2 brain underneath. Estimate, photo preview, dream build, fabrics, booking and
@@ -17,7 +22,7 @@ see AI previews of their piece, and book a drop-off. Shop staff run every job fr
   Interac e-Transfer deposit instructions, and a private job page at `/j/<token>`.
 - **Shop side** (`/shop`, staff sign in by email link): dashboard, jobs board (Lead → Quoted → Deposit received →
   In progress → Ready → Picked up), client files, quote builder with print/PDF, suppliers vault, swatches,
-  shop settings, Teach Stitch, and a billing placeholder (14-day trial, then $29 CAD/month).
+  shop settings, Teach Stitch, and manual pilot billing (14-day trial, then $29 CAD/month by Interac e-Transfer).
 
 ## Demo mode (no setup)
 
@@ -175,7 +180,7 @@ newest reply is announced once by the screen reader. If the phone cannot speak, 
 
 ## Known limits
 
-- Billing is a placeholder: no payments are taken.
+- Pilot billing is manual: Interac e-Transfer to Yules, then she activates the shop by hand. No card checkout or automatic renewal.
 - Stitch does not send emails or texts. When a quote is sent, staff copy the client link or use the Email/Text buttons
   on their own phone. Clients see shop replies when they open their job link.
 - Voice input depends on the browser (works in Chrome on Android; not in Firefox). Many browsers block the spoken

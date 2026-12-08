@@ -1,3 +1,16 @@
+# StitchDesk v2.2 — founding pilot finish (2026-12-08)
+
+- Home page now presents the actual offer: five founding pilot spots for GTA upholstery shops, setup done with Yules,
+  14 days free, then $29 CAD/month plus tax, no card to start.
+- Added a prefilled pilot-request email to forcebuildyou@gmail.com asking for shop name, city, contact, phone,
+  website/Instagram, and the jobs the shop wants more of.
+- Demo limits are stated on the home page and demo login: Maple Upholstery is pretend and demo bookings stay on that device.
+- Billing no longer has a disabled placeholder button. It gives the real manual pilot flow: Interac e-Transfer,
+  shop name in the message, email Yules, plan active only after she confirms and switches it on.
+- Plain limits added: Stitch does not answer the shop phone yet, estimates are ranges the shop confirms, and online
+  card payments are not switched on.
+- Version bumped to 2.2.0.
+
 # Stitch Voice Chat v2.1 — changes (for Muse to apply or deploy)
 
 © 2026 Yules · CreativeFactory.studio · buildyou. All rights reserved.

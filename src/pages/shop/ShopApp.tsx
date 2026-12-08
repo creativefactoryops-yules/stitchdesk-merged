@@ -16,6 +16,7 @@ import Swatches from './Swatches';
 import TeachStitch from './TeachStitch';
 import Settings from './Settings';
 import Billing from './Billing';
+import { PILOT_MAILTO } from '../Home';
 
 interface ShopCtx {
   shop: Shop;
@@ -141,10 +142,15 @@ function Login() {
       <PageHeading>Staff sign in</PageHeading>
       {isDemo ? (
         <section className="card">
-          <p>Demo mode has one pretend staff account. No email needed.</p>
-          <button className="primary" onClick={() => store.signIn('')}>
-            Enter the demo desk
-          </button>
+          <p>This is the pretend Maple Upholstery desk. No email needed, and demo bookings stay on this device.</p>
+          <p>
+            <button className="primary" onClick={() => store.signIn('')}>
+              Enter the demo desk
+            </button>{' '}
+            <a className="btn" href={PILOT_MAILTO}>
+              Request a real pilot setup
+            </a>
+          </p>
         </section>
       ) : sent ? (
         <p role="status" className="card">
