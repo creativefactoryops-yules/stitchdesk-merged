@@ -1,3 +1,9 @@
+# StitchDesk v2.2.2 — car-seat render and client-page cleanup (2026-12-08)
+
+- Dream Build prompts now give car seats, boat cushions, headboards, and dining-chair seats piece-specific guidance, so a car seat is rendered as an automotive bucket seat instead of a living-room armchair.
+- Removed the fixed shop subscription/trial bar from the client shop page; it covered the Estimate this build button on Yules's phone and belongs on owner-facing pages, not in front of shop clients.
+- Version bumped to 2.2.2.
+
 # StitchDesk v2.2.1 — Dream Build estimate fix (2026-12-08)
 
 - “Estimate this build” now carries the dream piece, colour, fabric, style, tufting, legs, and mood into the job sheet.

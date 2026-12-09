@@ -9,7 +9,7 @@ import { ErrorNote, Layout, Loading } from '../../components/Layout';
 import { PageHeading, useAnnounce } from '../../lib/a11y';
 import { isDemo } from '../../data';
 import { loadVoices, speechSupported, stopSpeaking } from '../../lib/speech';
-import { OldFooterBlock, OldHeader, Toasts, TrialBar, Watermark, type Pill } from '../../old/OldShell';
+import { OldFooterBlock, OldHeader, Toasts, Watermark, type Pill } from '../../old/OldShell';
 import StatusPanel from './StatusPanel';
 import ChatPanel from './ChatPanel';
 import EstimatePanel from './EstimatePanel';
@@ -193,8 +193,6 @@ export default function ShopPortal() {
           <Route path="*" element={<V2Main />} />
         </Routes>
         <OldFooterBlock />
-        <div style={{ height: 56 }} aria-hidden="true" />
-        <TrialBar trialStartedAt={data.shop.trialStartedAt} plan={data.shop.plan} onCopied={toast} />
         <Toasts items={toasts} />
         <Watermark />
       </div>
