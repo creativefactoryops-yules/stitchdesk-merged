@@ -31,6 +31,7 @@ export default function DreamPanel() {
     mood: OPTIONS.mood[0],
   });
   const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState('');
   const [result, setResult] = useState<RenderResult | null>(null);
   const set = (k: keyof DreamAnswers) => (e: { target: { value: string } }) => setA({ ...a, [k]: e.target.value });
   const dreamPiece = PIECES.find((x) => x.label === a.piece) ?? pieceById(p.sheet.piece ?? 'sofa');
@@ -61,11 +62,15 @@ export default function DreamPanel() {
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
-    const r = await renderDream(a);
+    setStatus('Painting your dream build…');
+    const r = await renderDream(a, setStatus);
     setBusy(false);
+    setStatus('');
     setResult(r);
     p.set((s) => ({
-      renders: [...s.renders, { url: r.imageUrl, label: r.label, method: r.method, usedPhoto: false, caption: dreamSummary }],
+      renders: r.imageUrl
+        ? [...s.renders, { url: r.imageUrl, label: r.label, method: r.method, usedPhoto: false, caption: dreamSummary }]
+        : s.renders,
       sheet: {
         ...s.sheet,
         piece: dreamPiece.id,
@@ -73,7 +78,7 @@ export default function DreamPanel() {
         notes: s.sheet.notes.includes(dreamSummary) ? s.sheet.notes : [...s.sheet.notes, dreamSummary],
       },
     }));
-    announce('Dream build requested. It may take a few seconds to appear.');
+    announce(r.imageUrl ? 'Your dream build is ready.' : 'The free image service is busy. You can still estimate this build.');
   }
 
   const select = (k: keyof typeof OPTIONS, label: string) => (
@@ -111,11 +116,22 @@ export default function DreamPanel() {
         <button type="submit" className="primary" disabled={busy}>
           {busy ? 'Painting…' : 'Show me'}
         </button>
+        {status && (
+          <p role="status" aria-live="polite">
+            {status}
+          </p>
+        )}
       </form>
       {result && (
         <section className="card" aria-labelledby="dream-h">
           <h2 id="dream-h">Your dream build</h2>
-          <RenderImage url={result.imageUrl} alt={`${a.colour} ${a.fabric} ${a.style} ${a.piece}, ${a.tufting} tufting, ${a.legs} legs`} />
+          {result.imageUrl ? (
+            <RenderImage url={result.imageUrl} alt={`${a.colour} ${a.fabric} ${a.style} ${a.piece}, ${a.tufting} tufting, ${a.legs} legs`} />
+          ) : (
+            <p role="alert" className="error">
+              {result.note ?? 'The free image service is busy. Wait a minute and tap Show me again.'}
+            </p>
+          )}
           <p className="muted">
             Estimate this build carries your dream piece and fabric over, with typical starting measurements you can
             change.

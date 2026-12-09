@@ -121,7 +121,7 @@ export default function ShopPortal() {
     // Keep the conversation across reloads. Photos are left out to stay under browser storage limits.
     try {
       const { beforePhoto: _b, ...rest } = state;
-      localStorage.setItem(storageKey(slug), JSON.stringify({ ...rest, renders: rest.renders.filter((r) => !r.url.startsWith('data:')) }));
+      localStorage.setItem(storageKey(slug), JSON.stringify({ ...rest, renders: rest.renders.filter((r) => r.url && !r.url.startsWith('data:') && !r.url.startsWith('blob:')) }));
     } catch {
       /* storage full: memory still works for this visit */
     }

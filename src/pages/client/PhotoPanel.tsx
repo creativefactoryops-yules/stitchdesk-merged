@@ -52,9 +52,11 @@ export default function PhotoPanel() {
     setBusy(false);
     setResult(r);
     p.set((s) => ({
-      renders: [...s.renders, { url: r.imageUrl, label: r.label, method: r.method, usedPhoto: r.usedPhoto, caption: `${colour} ${fabric}`.trim() }],
+      renders: r.imageUrl
+        ? [...s.renders, { url: r.imageUrl, label: r.label, method: r.method, usedPhoto: r.usedPhoto, caption: `${colour} ${fabric}`.trim() }]
+        : s.renders,
     }));
-    announce('Preview requested. It may take a few seconds to appear.');
+    announce(r.imageUrl ? 'Your preview is ready.' : 'The free image service is busy. Wait a minute and try again.');
   }
 
   return (
@@ -124,7 +126,13 @@ export default function PhotoPanel() {
         )}
         {result && (
           <div className="card tight">
-            <RenderImage url={result.imageUrl} alt={`${usesPhoto ? 'After' : 'Style preview'}: ${pieceById(piece).label} in ${colour} ${fabric}`} note={result.note} />
+            {result.imageUrl ? (
+              <RenderImage url={result.imageUrl} alt={`${usesPhoto ? 'After' : 'Style preview'}: ${pieceById(piece).label} in ${colour} ${fabric}`} note={result.note} />
+            ) : (
+              <p role="alert" className="error">
+                {result.note ?? 'The free image service is busy. Wait a minute and try again.'}
+              </p>
+            )}
           </div>
         )}
       </div>

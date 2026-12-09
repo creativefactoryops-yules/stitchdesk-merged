@@ -1,3 +1,9 @@
+# StitchDesk v2.2.3 — busy image service retry (2026-12-08)
+
+- Dream Build and style previews now fetch the free Pollinations image as a script instead of dropping its URL straight into an image tag. When the free slot is full, Pollinations sends an image tag a “Busy right now” card; the script request gets the real busy response, waits for the next free slot, and retries.
+- The page says when it is waiting, and if the service still does not answer it says so plainly instead of presenting the busy card as the customer's build. Estimate this build remains available either way.
+- Version bumped to 2.2.3.
+
 # StitchDesk v2.2.2 — car-seat render and client-page cleanup (2026-12-08)
 
 - Dream Build prompts now give car seats, boat cushions, headboards, and dining-chair seats piece-specific guidance, so a car seat is rendered as an automotive bucket seat instead of a living-room armchair.
